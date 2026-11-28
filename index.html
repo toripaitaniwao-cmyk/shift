@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>シフト希望の提出｜濃厚鶏白湯いわお</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#f6f4f0;--card:#fff;--ink:#222;--sub:#6b665e;--line:#e3ded6;--accent:#c8102e;--off:#2f6fd6;--paid:#1f9d55;--avail:#e08a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 110px}
+.test{background:#fff7d6;border:1px solid #f0d36b;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:8px}
+.store{font-size:13px;color:var(--sub);font-weight:600}
+h1{font-size:22px;margin:2px 0 0}
+.deadline{font-size:13px;color:var(--accent);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.label{font-size:13px;color:var(--sub);margin-bottom:6px;font-weight:700}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:12px 6px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:15px;font-weight:700;color:var(--ink)}
+.seg button small{display:block;font-size:11px;font-weight:500;color:var(--sub)}
+.seg button.on{border-color:var(--accent);background:#fff1f2;color:var(--accent)}
+input[type=text],select,textarea{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+textarea{min-height:80px}
+.guide{font-size:14px}
+.guide b{color:var(--accent)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{text-align:center;font-size:12px;color:var(--sub);padding:2px 0;font-weight:700}
+.cal .d{min-height:52px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:700;user-select:none;-webkit-user-select:none;cursor:pointer;padding:2px;color:var(--ink);font-family:inherit}
+.cal .d small{font-size:9px;font-weight:700;line-height:1.15;white-space:nowrap}
+.cal .blank{visibility:hidden}
+.d.sun{color:#d33}.d.sat{color:#2563eb}
+.d.k-off{background:var(--off);color:#fff;border-color:var(--off)}
+.d.k-paid{background:var(--paid);color:#fff;border-color:var(--paid)}
+.d.k-avail{background:var(--avail);color:#fff;border-color:var(--avail)}
+.count{font-size:14px;margin-top:10px;font-weight:700}
+.row{display:flex;gap:6px;align-items:center}
+.row select{flex:1}
+.wdbtns{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.wdbtns button,.small{padding:8px 0;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;font-weight:700;color:var(--ink)}
+.small{padding:8px 12px}
+.item{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .dt{width:74px;font-weight:700;font-size:14px;flex-shrink:0}
+.item select{padding:8px 4px;font-size:15px}
+.item .x{border:none;background:none;font-size:20px;color:var(--sub);padding:0 4px}
+.empty{color:var(--sub);font-size:14px}
+.primary{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.primary button{display:block;width:100%;max-width:528px;margin:0 auto;padding:16px;border:none;border-radius:14px;background:var(--accent);color:#fff;font-size:17px;font-weight:800;font-family:inherit}
+.primary button:disabled{opacity:.5}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.sheet h2{font-size:18px;margin:0 0 8px}
+.sum{font-size:14px;background:var(--bg);border-radius:10px;padding:10px;white-space:pre-wrap;max-height:40vh;overflow:auto}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btns button{flex:1;padding:14px;border-radius:12px;font-size:16px;font-weight:800;border:1px solid var(--line);background:#fff;font-family:inherit;color:var(--ink)}
+.btns .go{background:var(--accent);border-color:var(--accent);color:#fff}
+.done{text-align:center;padding:40px 10px}
+.done .ok{font-size:54px}
+.err{color:var(--accent);font-size:14px;font-weight:700;margin-top:6px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="main">
+  <div class="test hide" id="testBanner">テストモード：この画面はGoogleに置く前の確認用です。送信するとCSVがダウンロードされます。</div>
+  <header>
+    <div class="store" id="storeName"></div>
+    <h1>シフト希望の提出</h1>
+    <div class="deadline" id="deadline"></div>
+  </header>
+
+  <section class="card">
+    <div class="label">あなたの区分</div>
+    <div class="seg" id="typeSeg">
+      <button data-t="社員">社員<small>希望休・有給を出す</small></button>
+      <button data-t="アルバイト">アルバイト<small>出勤できる日を出す</small></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="label">お名前（フルネーム）</div>
+    <input type="text" id="name" placeholder="例：山田 太郎" maxlength="30" autocomplete="name">
+    <div class="label" style="margin-top:12px">対象の月</div>
+    <select id="month"></select>
+  </section>
+
+  <section class="card guide" id="guide"></section>
+
+  <section class="card hide" id="partDefaults">
+    <div class="label">基本の時間（新しく選んだ日に入ります）</div>
+    <div class="row"><select id="defStart"></select><span>〜</span><select id="defEnd"></select></div>
+    <button class="small" id="applyAll" style="margin-top:8px">選んだ日すべてをこの時間にする</button>
+    <div class="label" style="margin-top:12px">曜日でまとめて選ぶ</div>
+    <div class="wdbtns" id="wdBtns"></div>
+  </section>
+
+  <section class="card">
+    <div class="cal" id="cal"></div>
+    <div class="legend" id="legend"></div>
+    <div class="count" id="count"></div>
+  </section>
+
+  <section class="card hide" id="partList">
+    <div class="label">出勤できる日と時間（日ごとに変更できます）</div>
+    <div id="items"></div>
+  </section>
+
+  <section class="card">
+    <div class="label">店長への連絡（任意）</div>
+    <textarea id="note" maxlength="500" placeholder="例：テスト期間中なので週2日までがうれしいです"></textarea>
+  </section>
+</div>
+
+<div class="wrap done hide" id="doneView">
+  <div class="ok">✅</div>
+  <h1>送信しました</h1>
+  <p id="doneMsg">ありがとうございました。<br>この画面は閉じて大丈夫です。</p>
+  <button class="small" onclick="location.reload()">もう一度入力する</button>
+</div>
+
+<div class="primary" id="primary"><button id="submitBtn">内容を確認する</button></div>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h2>この内容で送信しますか？</h2>
+    <div class="sum" id="summary"></div>
+    <div class="err" id="sendErr"></div>
+    <div class="btns"><button id="back">戻る</button><button class="go" id="send">送信する</button></div>
+  </div>
+</div>
+
+<script>
+var WD = ['日','月','火','水','木','金','土'];
+// 提出を受け取るGoogle（Apps Script）のURL
+var API_URL = 'https://script.google.com/macros/s/AKfycbwTGohCJJFfr67Cbb97pSYJU4vLFSYSBY-DShC47zOfHv0_sabS1vBAwQts-aD9OG8/exec';
+var STORE_NAME_DEFAULT = '濃厚鶏白湯いわお', DEADLINE_DEFAULT = '毎月20日まで';
+// パソコンでファイルを直接開いたときだけテストモード（送信せずCSVをダウンロード）
+var TEST_MODE = location.protocol === 'file:';
+var st = { type:'', name:'', month:'', days:{}, defStart:'17:00', defEnd:'22:00' };
+
+function $(id){ return document.getElementById(id); }
+function pad(n){ return String(n).padStart(2,'0'); }
+function toMin(t){ var m=/^(\d{1,2}):(\d{2})$/.exec(t||''); return m ? (+m[1])*60+(+m[2]) : null; }
+function fmt(m){ return pad(Math.floor(m/60))+':'+pad(m%60); }
+function label(t){ var m=toMin(t); var h=Math.floor(m/60); return h>=24 ? '翌'+(h-24)+':'+pad(m%60) : h+':'+pad(m%60); }
+function shortT(t){ var m=toMin(t); var h=Math.floor(m/60)%24; return m%60 ? h+':'+pad(m%60) : String(h); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+function timeOptions(sel, val){
+  var h=''; for(var m=6*60; m<=28*60; m+=30){ var t=fmt(m); h+='<option value="'+t+'"'+(t===val?' selected':'')+'>'+label(t)+'</option>'; }
+  sel.innerHTML=h;
+}
+function monthDays(ym){
+  var p=ym.split('-'), y=+p[0], mo=+p[1], n=new Date(y,mo,0).getDate(), a=[];
+  for(var d=1; d<=n; d++) a.push({date:ym+'-'+pad(d), d:d, wd:new Date(y,mo-1,d).getDay()});
+  return a;
+}
+
+function init(){
+  // 月の選択肢：今月〜3ヶ月先（初期値は来月）
+  var now=new Date(), opts='';
+  for(var i=0;i<4;i++){ var dt=new Date(now.getFullYear(), now.getMonth()+i, 1); var v=dt.getFullYear()+'-'+pad(dt.getMonth()+1);
+    opts+='<option value="'+v+'"'+(i===1?' selected':'')+'>'+dt.getFullYear()+'年'+(dt.getMonth()+1)+'月</option>'; }
+  $('month').innerHTML=opts; st.month=$('month').value;
+  timeOptions($('defStart'), st.defStart); timeOptions($('defEnd'), st.defEnd);
+  $('wdBtns').innerHTML=WD.map(function(w,i){return '<button data-wd="'+i+'">'+w+'</button>';}).join('');
+  try{ var saved=localStorage.getItem('shiftFormName'); if(saved) $('name').value=saved; }catch(e){}
+
+  document.querySelectorAll('#typeSeg button').forEach(function(b){ b.onclick=function(){ setType(b.dataset.t, true); }; });
+  $('month').onchange=function(){ if(Object.keys(st.days).length && !confirm('月を変えると選んだ日がリセットされます。よろしいですか？')){ this.value=st.month; return; } st.month=this.value; st.days={}; render(); };
+  $('defStart').onchange=function(){ st.defStart=this.value; };
+  $('defEnd').onchange=function(){ st.defEnd=this.value; };
+  $('applyAll').onclick=function(){ Object.keys(st.days).forEach(function(k){ st.days[k].start=st.defStart; st.days[k].end=st.defEnd; }); render(); };
+  $('wdBtns').onclick=function(e){ var b=e.target.closest('button'); if(!b) return; var wd=+b.dataset.wd;
+    var ds=monthDays(st.month).filter(function(x){return x.wd===wd;});
+    var all=ds.every(function(x){return st.days[x.date];});
+    ds.forEach(function(x){ if(all) delete st.days[x.date]; else if(!st.days[x.date]) st.days[x.date]={kind:'出勤可',start:st.defStart,end:st.defEnd}; });
+    render(); };
+  $('cal').onclick=function(e){ var b=e.target.closest('.d'); if(!b||!b.dataset.date) return; tapDay(b.dataset.date); };
+  $('items').onchange=function(e){ var s=e.target; if(!s.dataset.date) return; st.days[s.dataset.date][s.dataset.f]=s.value; render(); };
+  $('items').onclick=function(e){ var b=e.target.closest('.x'); if(!b) return; delete st.days[b.dataset.date]; render(); };
+  $('submitBtn').onclick=openConfirm;
+  $('back').onclick=function(){ $('modal').classList.remove('show'); };
+  $('send').onclick=send;
+
+  setType(typeFromParam(new URLSearchParams(location.search).get('type')), false);
+  render();
+  if(TEST_MODE) $('testBanner').classList.remove('hide');
+  // 店名と提出期限をGoogleから取ってくる（取れなくても下の初期値で表示）
+  $('storeName').textContent=STORE_NAME_DEFAULT; $('deadline').textContent='提出期限：'+DEADLINE_DEFAULT;
+  fetch(API_URL+'?api=config',{credentials:'omit'}).then(function(r){return r.json();}).then(function(c){
+    $('storeName').textContent=c.storeName||''; $('deadline').textContent=c.deadline?('提出期限：'+c.deadline):'';
+  }).catch(function(){});
+}
+function typeFromParam(p){ return p==='shain' ? '社員' : (p==='part' ? 'アルバイト' : ''); }
+
+function setType(t, ask){
+  if(t===st.type) return;
+  if(ask && Object.keys(st.days).length && !confirm('区分を変えると選んだ日がリセットされます。よろしいですか？')) return;
+  st.type=t; st.days={}; render();
+}
+
+function tapDay(date){
+  if(!st.type){ alert('先に「あなたの区分」を選んでください'); return; }
+  var cur=st.days[date];
+  if(st.type==='社員'){
+    if(!cur) st.days[date]={kind:'希望休'};
+    else if(cur.kind==='希望休') st.days[date]={kind:'有給'};
+    else delete st.days[date];
+  } else {
+    if(cur) delete st.days[date]; else st.days[date]={kind:'出勤可',start:st.defStart,end:st.defEnd};
+  }
+  render();
+}
+
+function render(){
+  document.querySelectorAll('#typeSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.t===st.type); });
+  var part = st.type==='アルバイト';
+  $('partDefaults').classList.toggle('hide', !part);
+  $('partList').classList.toggle('hide', !part);
+  $('guide').innerHTML = !st.type ? '上の「あなたの区分」を選んでください。'
+    : (part ? '<b>出勤できる日</b>をタップしてください（もう一度タップで取り消し）。<br>時間は下の一覧で日ごとに変えられます。'
+            : '<b>休みたい日</b>をタップしてください。<br>1回タップ＝<b style="color:var(--off)">希望休</b>、2回＝<b style="color:var(--paid)">有給</b>、3回＝取り消し');
+  $('legend').innerHTML = part ? '<span><i style="background:var(--avail)"></i>出勤できる</span>'
+    : '<span><i style="background:var(--off)"></i>希望休</span><span><i style="background:var(--paid)"></i>有給</span>';
+
+  var days=monthDays(st.month), h='';
+  WD.forEach(function(w){ h+='<div class="wd">'+w+'</div>'; });
+  for(var i=0;i<days[0].wd;i++) h+='<div class="d blank"></div>';
+  days.forEach(function(x){
+    var v=st.days[x.date], cls='d'+(x.wd===0?' sun':'')+(x.wd===6?' sat':''), sub='';
+    if(v){ if(v.kind==='希望休'){cls+=' k-off';sub='希望休';} else if(v.kind==='有給'){cls+=' k-paid';sub='有給';} else {cls+=' k-avail';sub=shortT(v.start)+'-'+shortT(v.end);} }
+    h+='<button class="'+cls+'" data-date="'+x.date+'">'+x.d+(sub?'<small>'+sub+'</small>':'')+'</button>';
+  });
+  $('cal').innerHTML=h;
+
+  var keys=Object.keys(st.days).sort();
+  if(part){
+    $('count').textContent='出勤できる日：'+keys.length+'日';
+    $('items').innerHTML = keys.length ? keys.map(function(k){
+      var x=st.days[k], dd=new Date(k+'T00:00');
+      var bad = toMin(x.end)<=toMin(x.start);
+      return '<div class="item"><span class="dt">'+(dd.getMonth()+1)+'/'+dd.getDate()+'('+WD[dd.getDay()]+')</span>'+
+        '<select data-date="'+k+'" data-f="start">'+optsHtml(x.start)+'</select><span>〜</span>'+
+        '<select data-date="'+k+'" data-f="end"'+(bad?' style="border-color:var(--accent)"':'')+'>'+optsHtml(x.end)+'</select>'+
+        '<button class="x" data-date="'+k+'" aria-label="取り消し">×</button></div>';
+    }).join('') : '<div class="empty">まだ選ばれていません</div>';
+  } else if(st.type){
+    var off=keys.filter(function(k){return st.days[k].kind==='希望休';}).length, paid=keys.length-off;
+    $('count').textContent='希望休：'+off+'日　有給：'+paid+'日';
+  } else $('count').textContent='';
+}
+function optsHtml(val){ var h=''; for(var m=6*60;m<=28*60;m+=30){ var t=fmt(m); h+='<option value="'+t+'"'+(t===val?' selected':'')+'>'+label(t)+'</option>'; } return h; }
+
+function payload(){
+  var keys=Object.keys(st.days).sort();
+  return { type:st.type, name:$('name').value.trim(), month:st.month, note:$('note').value.trim(),
+    items: keys.map(function(k){ var v=st.days[k]; return {date:k, kind:v.kind, start:v.start||'', end:v.end||''}; }) };
+}
+function openConfirm(){
+  var p=payload();
+  if(!p.type){ alert('「あなたの区分」を選んでください'); return; }
+  if(!p.name){ alert('お名前を入力してください'); $('name').focus(); return; }
+  if(p.type==='アルバイト'){
+    if(p.items.some(function(i){return toMin(i.end)<=toMin(i.start);})){ alert('終わりの時間が始まりより前になっている日があります（赤枠）'); return; }
+  }
+  var mm=p.month.split('-');
+  var lines=['名前：'+p.name,'区分：'+p.type,'対象：'+mm[0]+'年'+(+mm[1])+'月',''];
+  if(!p.items.length) lines.push(p.type==='社員' ? '希望休・有給：なし' : '⚠ 出勤できる日が選ばれていません');
+  p.items.forEach(function(i){ var d=new Date(i.date+'T00:00'); var dl=(d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')';
+    lines.push(dl+'　'+(i.kind==='出勤可' ? label(i.start)+'〜'+label(i.end) : i.kind)); });
+  if(p.note) lines.push('','連絡：'+p.note);
+  $('summary').textContent=lines.join('\n'); $('sendErr').textContent='';
+  $('modal').classList.add('show');
+}
+function send(){
+  var p=payload(), btn=$('send');
+  try{ localStorage.setItem('shiftFormName', p.name); }catch(e){}
+  btn.disabled=true; btn.textContent='送信中…';
+  if(!TEST_MODE){
+    // ログイン情報（Cookie）を一切送らずにGoogleへ送る → 複数アカウントでログインしていても大丈夫
+    fetch(API_URL,{method:'POST',credentials:'omit',body:JSON.stringify({action:'submit',data:p})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(!j||!j.ok) throw new Error((j&&j.error)||'送信できませんでした'); finish(); })
+      .catch(function(err){ btn.disabled=false; btn.textContent='送信する'; $('sendErr').textContent='送信できませんでした：'+(err&&err.message||err)+'　電波のよいところで、もう一度お試しください。'; });
+  } else {
+    var csv='\uFEFF'+buildCsv(p);
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+    a.download='shift_'+p.month+'_'+p.name.replace(/\s+/g,'')+'_'+p.type+'.csv'; document.body.appendChild(a); a.click(); a.remove();
+    finish('テストモードなのでCSVをダウンロードしました。<br>店長ツールの「② 提出データ取り込み」で読み込めます。');
+  }
+}
+function finish(msg){
+  $('modal').classList.remove('show'); $('main').classList.add('hide'); $('primary').classList.add('hide');
+  $('doneView').classList.remove('hide'); if(msg) $('doneMsg').innerHTML=msg; window.scrollTo(0,0);
+}
+// テストモード用（本番はサーバー側 Code.gs で同じ形式のCSVを作ります）
+function csvCell(v){ v=String(v==null?'':v); if(/^[=+\-@]/.test(v)) v="'"+v; return /[",\n\r]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+function buildCsv(p){
+  var now=new Date(), stamp=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+pad(now.getHours())+':'+pad(now.getMinutes());
+  var rows=[['氏名','区分','対象月','日付','種別','開始','終了','備考']];
+  p.items.forEach(function(i){ rows.push([p.name,p.type,p.month,i.date,i.kind,i.kind==='出勤可'?i.start:'',i.kind==='出勤可'?i.end:'','']); });
+  if(!p.items.length) rows.push([p.name,p.type,p.month,'','提出のみ','','','']);
+  if(p.note) rows.push([p.name,p.type,p.month,'','備考','','',p.note]);
+  rows.push([p.name,p.type,p.month,'','提出日時','','',stamp]);
+  return rows.map(function(r){return r.map(csvCell).join(',');}).join('\r\n')+'\r\n';
+}
+init();
+</script>
+</body>
+</html>
